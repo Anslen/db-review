@@ -1,0 +1,22 @@
+{
+  "id": "q18-transaction-transfer",
+  "order": 18,
+  "title": "事务：两次更新要么都成功",
+  "difficulty": "hard",
+  "tags": [
+    "事务",
+    "SQL Server"
+  ],
+  "requiresSqlServer": true,
+  "summary": "用 BEGIN TRAN / COMMIT 包住两次 UPDATE（需真实 SQL Server）。",
+  "description": "本题需要真实 SQL Server（mock 不能完整模拟事务语义与报错回滚教学场景）。\n\n目标：把下面两步放进一个显式事务——成功则一起提交，中途失败则回滚：\n1) 将 tid='T02' 的 salary 增加 500\n2) 将 tid='T03' 的 salary 增加 500\n\nSQL Server 写法示意：\n  BEGIN TRANSACTION;\n  UPDATE teachers SET salary = salary + 500 WHERE tid = 'T02';\n  UPDATE teachers SET salary = salary + 500 WHERE tid = 'T03';\n  COMMIT;\n\n出错时用 ROLLBACK; 撤销本事务改动。\n\n何时用事务：多步修改必须「要么全做完，要么当没发生」。",
+  "hints": [
+    "BEGIN TRANSACTION … COMMIT"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "BEGIN TRANSACTION;\n-- 两次 UPDATE\nCOMMIT;",
+  "referenceSolution": "BEGIN TRANSACTION;\nUPDATE teachers SET salary = salary + 500 WHERE tid = 'T02';\nUPDATE teachers SET salary = salary + 500 WHERE tid = 'T03';\nCOMMIT;",
+  "judge": {
+    "type": "sqlserver-only"
+  }
+}

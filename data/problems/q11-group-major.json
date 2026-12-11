@@ -1,0 +1,41 @@
+{
+  "id": "q11-group-major",
+  "order": 11,
+  "title": "各专业人数",
+  "difficulty": "medium",
+  "tags": [
+    "GROUP BY",
+    "COUNT"
+  ],
+  "summary": "按专业统计学生人数。",
+  "description": "目标：按 major 分组，统计每个专业有多少学生。\n返回列：major, cnt（人数，列名必须叫 cnt）。\n\nGROUP BY 把相同 major 的行收成一组；COUNT(*) 数每组行数。\nSQL Server：\n  SELECT major, COUNT(*) AS cnt FROM students GROUP BY major;\n\n聚合函数（COUNT/AVG/SUM…）和分组经常一起用。",
+  "hints": [
+    "GROUP BY major"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT major, COUNT(*) AS cnt FROM students GROUP BY major;",
+  "judge": {
+    "expected": {
+      "columns": [
+        "major",
+        "cnt"
+      ],
+      "rows": [
+        {
+          "major": "CS",
+          "cnt": 5
+        },
+        {
+          "major": "Math",
+          "cnt": 2
+        },
+        {
+          "major": "Physics",
+          "cnt": 1
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT major, COUNT(*) AS cnt\nFROM students\nGROUP BY major"
+}

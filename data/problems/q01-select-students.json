@@ -1,0 +1,88 @@
+{
+  "id": "q01-select-students",
+  "order": 1,
+  "title": "查出全部学生",
+  "difficulty": "easy",
+  "tags": [
+    "SELECT",
+    "基础"
+  ],
+  "summary": "用 SELECT 取出 students 全表。",
+  "description": "目标：把 students 表里所有行、所有列查出来。\n\nSELECT 是「查询」语句：从一张表（或视图）读数据，不会改库。\n何时用：只要想看数据、做筛选前先摸清表内容，就先 SELECT。\n\nSQL Server 写法：\n  SELECT * FROM students;\n星号 * 表示所有列。练习里也可以显式写出列名。\n\n请返回 students 的全部行。",
+  "hints": [
+    "从表 students 读；不需要 WHERE。"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT * FROM students;",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sid",
+        "sname",
+        "gender",
+        "grade",
+        "major"
+      ],
+      "rows": [
+        {
+          "sid": "1001",
+          "sname": "Alice",
+          "gender": "F",
+          "grade": 2022,
+          "major": "CS"
+        },
+        {
+          "sid": "1002",
+          "sname": "Bob",
+          "gender": "M",
+          "grade": 2022,
+          "major": "CS"
+        },
+        {
+          "sid": "1003",
+          "sname": "Carol",
+          "gender": "F",
+          "grade": 2023,
+          "major": "Math"
+        },
+        {
+          "sid": "1004",
+          "sname": "Dave",
+          "gender": "M",
+          "grade": 2021,
+          "major": "CS"
+        },
+        {
+          "sid": "1005",
+          "sname": "Eve",
+          "gender": "F",
+          "grade": 2023,
+          "major": "Physics"
+        },
+        {
+          "sid": "1006",
+          "sname": "Frank",
+          "gender": "M",
+          "grade": 2022,
+          "major": "Math"
+        },
+        {
+          "sid": "1007",
+          "sname": "Grace",
+          "gender": "F",
+          "grade": 2021,
+          "major": "CS"
+        },
+        {
+          "sid": "1008",
+          "sname": "Heidi",
+          "gender": "F",
+          "grade": 2023,
+          "major": "CS"
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT * FROM students"
+}

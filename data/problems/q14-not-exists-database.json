@@ -1,0 +1,45 @@
+{
+  "id": "q14-not-exists-database",
+  "order": 14,
+  "title": "没选过 Database 的学生",
+  "difficulty": "hard",
+  "tags": [
+    "EXISTS",
+    "NOT EXISTS"
+  ],
+  "summary": "用 NOT EXISTS 找从未选修 Database 的学生。",
+  "description": "目标：找出从未选修课程名为 'Database' 的学生，返回 sid, sname。\n\nEXISTS / NOT EXISTS 判断「是否存在满足条件的行」，常用于相关子查询。\n比 NOT IN 更稳妥（NOT IN 遇上 NULL 容易踩坑）。",
+  "hints": [
+    "NOT EXISTS + JOIN courses"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT s.sid, s.sname\nFROM students s\nWHERE NOT EXISTS (\n",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sid",
+        "sname"
+      ],
+      "rows": [
+        {
+          "sid": "1002",
+          "sname": "Bob"
+        },
+        {
+          "sid": "1003",
+          "sname": "Carol"
+        },
+        {
+          "sid": "1006",
+          "sname": "Frank"
+        },
+        {
+          "sid": "1008",
+          "sname": "Heidi"
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT s.sid, s.sname\nFROM students s\nWHERE NOT EXISTS (\n  SELECT 1 FROM choices ch\n  JOIN courses c ON c.cid = ch.cid\n  WHERE ch.sid = s.sid AND c.cname = 'Database'\n)"
+}

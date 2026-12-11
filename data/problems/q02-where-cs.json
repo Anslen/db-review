@@ -1,0 +1,67 @@
+{
+  "id": "q02-where-cs",
+  "order": 2,
+  "title": "筛选 CS 专业学生",
+  "difficulty": "easy",
+  "tags": [
+    "WHERE",
+    "筛选"
+  ],
+  "summary": "用 WHERE 只保留 major = CS 的学生。",
+  "description": "目标：查出专业（major）为 'CS' 的学生，返回全部列。\n\nWHERE 跟在 FROM 后面，用来过滤行：只有条件为真的行会留下。\n字符串比较在 SQL Server 里一般用单引号，例如 major = 'CS'。\n\n别和 HAVING 搞混：WHERE 在分组前过滤行；HAVING 在 GROUP BY 之后过滤组。",
+  "hints": [
+    "WHERE major = 'CS'"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT * FROM students WHERE /* 条件 */;",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sid",
+        "sname",
+        "gender",
+        "grade",
+        "major"
+      ],
+      "rows": [
+        {
+          "sid": "1001",
+          "sname": "Alice",
+          "gender": "F",
+          "grade": 2022,
+          "major": "CS"
+        },
+        {
+          "sid": "1002",
+          "sname": "Bob",
+          "gender": "M",
+          "grade": 2022,
+          "major": "CS"
+        },
+        {
+          "sid": "1004",
+          "sname": "Dave",
+          "gender": "M",
+          "grade": 2021,
+          "major": "CS"
+        },
+        {
+          "sid": "1007",
+          "sname": "Grace",
+          "gender": "F",
+          "grade": 2021,
+          "major": "CS"
+        },
+        {
+          "sid": "1008",
+          "sname": "Heidi",
+          "gender": "F",
+          "grade": 2023,
+          "major": "CS"
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT * FROM students WHERE major = 'CS'"
+}

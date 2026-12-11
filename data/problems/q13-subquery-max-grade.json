@@ -1,0 +1,40 @@
+{
+  "id": "q13-subquery-max-grade",
+  "order": 13,
+  "title": "年级最大的学生",
+  "difficulty": "medium",
+  "tags": [
+    "子查询"
+  ],
+  "summary": "用子查询找出 grade 最大的学生。",
+  "description": "目标：查出 grade 等于全表最大 grade 的学生，返回 sname, major。\n\n子查询是套在另一条语句里的 SELECT。这里先算 MAX(grade)，再拿去比较。\nSQL Server：\n  WHERE grade = (SELECT MAX(grade) FROM students)",
+  "hints": [
+    "标量子查询返回一个值"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT sname, major FROM students\nWHERE grade = (",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sname",
+        "major"
+      ],
+      "rows": [
+        {
+          "sname": "Carol",
+          "major": "Math"
+        },
+        {
+          "sname": "Eve",
+          "major": "Physics"
+        },
+        {
+          "sname": "Heidi",
+          "major": "CS"
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT sname, major FROM students\nWHERE grade = (SELECT MAX(grade) FROM students)"
+}

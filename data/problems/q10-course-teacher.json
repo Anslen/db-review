@@ -1,0 +1,59 @@
+{
+  "id": "q10-course-teacher",
+  "order": 10,
+  "title": "课程及其授课教师",
+  "difficulty": "medium",
+  "tags": [
+    "JOIN"
+  ],
+  "summary": "列出课程编号、课程名、教师姓名。",
+  "description": "目标：返回三列 cid, cname, tname。每门课对应其 teachers 中的授课教师。\n\ncourses.tid 外键指向 teachers.tid，用 JOIN 连接即可。",
+  "hints": [
+    "FROM courses c JOIN teachers t ON t.tid = c.tid"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT c.cid, c.cname, t.tname\nFROM courses c\n",
+  "judge": {
+    "expected": {
+      "columns": [
+        "cid",
+        "cname",
+        "tname"
+      ],
+      "rows": [
+        {
+          "cid": "C01",
+          "cname": "Java",
+          "tname": "Prof. Lin"
+        },
+        {
+          "cid": "C02",
+          "cname": "C++",
+          "tname": "Dr. Wang"
+        },
+        {
+          "cid": "C03",
+          "cname": "Database",
+          "tname": "Prof. Lin"
+        },
+        {
+          "cid": "C04",
+          "cname": "Networks",
+          "tname": "Ms. Chen"
+        },
+        {
+          "cid": "C05",
+          "cname": "OS",
+          "tname": "Mr. Zhao"
+        },
+        {
+          "cid": "C06",
+          "cname": "Algorithms",
+          "tname": "Dr. Wang"
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT c.cid, c.cname, t.tname\nFROM courses c\nJOIN teachers t ON t.tid = c.tid"
+}

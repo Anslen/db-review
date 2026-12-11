@@ -1,0 +1,54 @@
+{
+  "id": "q15-max-score-per-course",
+  "order": 15,
+  "title": "每门课最高分",
+  "difficulty": "medium",
+  "tags": [
+    "GROUP BY",
+    "MAX",
+    "JOIN"
+  ],
+  "summary": "课程名 + 该课最高分。",
+  "description": "目标：对每门有出分成绩的课，返回 cname 与 max_score（该课最高分）。\n忽略 score 为 NULL 的记录。",
+  "hints": [
+    "JOIN choices 后 GROUP BY c.cname"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT c.cname, MAX(ch.score) AS max_score\nFROM courses c\n",
+  "judge": {
+    "expected": {
+      "columns": [
+        "cname",
+        "max_score"
+      ],
+      "rows": [
+        {
+          "cname": "Algorithms",
+          "max_score": 93
+        },
+        {
+          "cname": "C++",
+          "max_score": 95
+        },
+        {
+          "cname": "Database",
+          "max_score": 99
+        },
+        {
+          "cname": "Java",
+          "max_score": 88
+        },
+        {
+          "cname": "Networks",
+          "max_score": 62
+        },
+        {
+          "cname": "OS",
+          "max_score": 85
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT c.cname, MAX(ch.score) AS max_score\nFROM courses c\nJOIN choices ch ON ch.cid = c.cid\nWHERE ch.score IS NOT NULL\nGROUP BY c.cname"
+}

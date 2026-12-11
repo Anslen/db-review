@@ -1,0 +1,75 @@
+{
+  "id": "q16-above-course-avg",
+  "order": 16,
+  "title": "高于课程平均分的成绩",
+  "difficulty": "hard",
+  "tags": [
+    "相关子查询",
+    "JOIN"
+  ],
+  "summary": "找出分数高于该课程平均分的记录。",
+  "description": "目标：列出 sname, cname, score，满足：\n- score 非空\n- score 大于「同一门课」所有非空成绩的平均分\n\n这是相关子查询：子查询里用到外层的 ch.cid。\n用来表达「跟本组/本行相关的统计再比较」。",
+  "hints": [
+    "子查询 WHERE ch2.cid = ch.cid"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT s.sname, c.cname, ch.score\nFROM choices ch\n",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sname",
+        "cname",
+        "score"
+      ],
+      "rows": [
+        {
+          "sname": "Alice",
+          "cname": "Java",
+          "score": 88
+        },
+        {
+          "sname": "Alice",
+          "cname": "Database",
+          "score": 92
+        },
+        {
+          "sname": "Carol",
+          "cname": "C++",
+          "score": 95
+        },
+        {
+          "sname": "Carol",
+          "cname": "Algorithms",
+          "score": 90
+        },
+        {
+          "sname": "Frank",
+          "cname": "Java",
+          "score": 84
+        },
+        {
+          "sname": "Grace",
+          "cname": "Database",
+          "score": 99
+        },
+        {
+          "sname": "Grace",
+          "cname": "Algorithms",
+          "score": 93
+        },
+        {
+          "sname": "Grace",
+          "cname": "OS",
+          "score": 85
+        },
+        {
+          "sname": "Heidi",
+          "cname": "Networks",
+          "score": 62
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT s.sname, c.cname, ch.score\nFROM choices ch\nJOIN students s ON s.sid = ch.sid\nJOIN courses c ON c.cid = ch.cid\nWHERE ch.score IS NOT NULL\n  AND ch.score > (\n    SELECT AVG(ch2.score) FROM choices ch2\n    WHERE ch2.cid = ch.cid AND ch2.score IS NOT NULL\n  )"
+}

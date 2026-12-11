@@ -1,0 +1,41 @@
+{
+  "id": "q19-top3-grade",
+  "order": 19,
+  "title": "年级最高的 3 名学生",
+  "difficulty": "medium",
+  "tags": [
+    "TOP",
+    "ORDER BY"
+  ],
+  "summary": "按年级取前 3；同级按姓名。",
+  "description": "目标：按 grade 降序，grade 相同则按 sname 升序，取前 3 名学生的 sname, grade。\n\nSQL Server 用 SELECT TOP (3) … ORDER BY …\n（本地 mock 会把 TOP 粗略转成 LIMIT；你仍应按 SQL Server 习惯写 TOP。）\n\n注意：有 ORDER BY 时 TOP 才有稳定含义。",
+  "hints": [
+    "SELECT TOP 3 ... ORDER BY grade DESC, sname ASC"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT TOP 3 sname, grade FROM students ORDER BY grade DESC, sname ASC;",
+  "referenceSolution": "SELECT TOP 3 sname, grade FROM students ORDER BY grade DESC, sname ASC;",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sname",
+        "grade"
+      ],
+      "rows": [
+        {
+          "sname": "Carol",
+          "grade": 2023
+        },
+        {
+          "sname": "Eve",
+          "grade": 2023
+        },
+        {
+          "sname": "Heidi",
+          "grade": 2023
+        }
+      ]
+    },
+    "ignoreOrder": false
+  }
+}

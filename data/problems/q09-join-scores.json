@@ -1,0 +1,129 @@
+{
+  "id": "q09-join-scores",
+  "order": 9,
+  "title": "学生成绩明细（已出分）",
+  "difficulty": "medium",
+  "tags": [
+    "JOIN"
+  ],
+  "summary": "连接学生、课程、选课，列出已出分成绩。",
+  "description": "目标：列出已出分的选课明细三列：学生姓名 sname、课程名 cname、分数 score。\n不要包含 score 为 NULL 的行。\n\nJOIN（内连接）把多张表按键拼在一起；只有键匹配的行才会留下。\nSQL Server 常用：\n  FROM choices ch\n  JOIN students s ON s.sid = ch.sid\n  JOIN courses c ON c.cid = ch.cid\n\n何时用：信息散落在多张表，需要「拼起来看」。",
+  "hints": [
+    "JOIN students / courses，并过滤 score IS NOT NULL"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT s.sname, c.cname, ch.score\nFROM choices ch\n",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sname",
+        "cname",
+        "score"
+      ],
+      "rows": [
+        {
+          "sname": "Alice",
+          "cname": "Java",
+          "score": 88
+        },
+        {
+          "sname": "Alice",
+          "cname": "Database",
+          "score": 92
+        },
+        {
+          "sname": "Alice",
+          "cname": "C++",
+          "score": 75
+        },
+        {
+          "sname": "Bob",
+          "cname": "Java",
+          "score": 60
+        },
+        {
+          "sname": "Bob",
+          "cname": "Networks",
+          "score": 55
+        },
+        {
+          "sname": "Bob",
+          "cname": "OS",
+          "score": 70
+        },
+        {
+          "sname": "Carol",
+          "cname": "C++",
+          "score": 95
+        },
+        {
+          "sname": "Carol",
+          "cname": "Algorithms",
+          "score": 90
+        },
+        {
+          "sname": "Dave",
+          "cname": "Java",
+          "score": 45
+        },
+        {
+          "sname": "Dave",
+          "cname": "Database",
+          "score": 58
+        },
+        {
+          "sname": "Dave",
+          "cname": "OS",
+          "score": 66
+        },
+        {
+          "sname": "Dave",
+          "cname": "Algorithms",
+          "score": 72
+        },
+        {
+          "sname": "Eve",
+          "cname": "Database",
+          "score": 81
+        },
+        {
+          "sname": "Frank",
+          "cname": "C++",
+          "score": 77
+        },
+        {
+          "sname": "Frank",
+          "cname": "Java",
+          "score": 84
+        },
+        {
+          "sname": "Grace",
+          "cname": "Database",
+          "score": 99
+        },
+        {
+          "sname": "Grace",
+          "cname": "Algorithms",
+          "score": 93
+        },
+        {
+          "sname": "Grace",
+          "cname": "OS",
+          "score": 85
+        },
+        {
+          "sname": "Heidi",
+          "cname": "Java",
+          "score": 50
+        },
+        {
+          "sname": "Heidi",
+          "cname": "Networks",
+          "score": 62
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT s.sname, c.cname, ch.score\nFROM choices ch\nJOIN students s ON s.sid = ch.sid\nJOIN courses c ON c.cid = ch.cid\nWHERE ch.score IS NOT NULL"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "q07-update-salary",
+  "order": 7,
+  "title": "给讲师加薪",
+  "difficulty": "easy",
+  "tags": [
+    "UPDATE"
+  ],
+  "summary": "把 T03 的工资改成 10000。",
+  "description": "目标：把 tid = 'T03' 的教师工资（salary）更新为 10000。\n\nUPDATE 改已有行。一定要带 WHERE，否则会改整张表。\nSQL Server：\n  UPDATE teachers SET salary = 10000 WHERE tid = 'T03';",
+  "hints": [
+    "WHERE tid = 'T03'"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "UPDATE teachers SET salary = 10000 WHERE tid = 'T03';",
+  "judge": {
+    "expectedTableState": {
+      "teachers": [
+        {
+          "tid": "T01",
+          "tname": "Prof. Lin",
+          "salary": 18000,
+          "title": "Professor"
+        },
+        {
+          "tid": "T02",
+          "tname": "Dr. Wang",
+          "salary": 12000,
+          "title": "Associate"
+        },
+        {
+          "tid": "T03",
+          "tname": "Ms. Chen",
+          "salary": 10000,
+          "title": "Lecturer"
+        },
+        {
+          "tid": "T04",
+          "tname": "Mr. Zhao",
+          "salary": 15000,
+          "title": "Professor"
+        }
+      ]
+    },
+    "snapshotTables": [
+      "teachers"
+    ]
+  },
+  "referenceSolution": "UPDATE teachers SET salary = 10000 WHERE tid = 'T03';"
+}

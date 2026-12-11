@@ -1,0 +1,49 @@
+{
+  "id": "q12-having-avg",
+  "order": 12,
+  "title": "平均分不低于 80 的学生",
+  "difficulty": "medium",
+  "tags": [
+    "HAVING",
+    "AVG"
+  ],
+  "summary": "先分组算平均分，再用 HAVING 过滤。",
+  "description": "目标：对已出分成绩（score IS NOT NULL），按学生 sid 求平均分，\n只保留平均分 >= 80 的学生。\n返回列：sid, avg_score。\n\nWHERE 过滤单行；HAVING 过滤「分组之后」的结果。\n「平均分」这种聚合条件应写在 HAVING 里。",
+  "hints": [
+    "WHERE score IS NOT NULL；HAVING AVG(score) >= 80"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT sid, AVG(score) AS avg_score\nFROM choices\n",
+  "judge": {
+    "expected": {
+      "columns": [
+        "sid",
+        "avg_score"
+      ],
+      "rows": [
+        {
+          "sid": "1001",
+          "avg_score": 85
+        },
+        {
+          "sid": "1003",
+          "avg_score": 92.5
+        },
+        {
+          "sid": "1005",
+          "avg_score": 81
+        },
+        {
+          "sid": "1006",
+          "avg_score": 80.5
+        },
+        {
+          "sid": "1007",
+          "avg_score": 92.33333333333333
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT sid, AVG(score) AS avg_score\nFROM choices\nWHERE score IS NOT NULL\nGROUP BY sid\nHAVING AVG(score) >= 80"
+}

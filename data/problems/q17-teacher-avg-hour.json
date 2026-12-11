@@ -1,0 +1,38 @@
+{
+  "id": "q17-teacher-avg-hour",
+  "order": 17,
+  "title": "授课不少于 2 门的教师课时均值",
+  "difficulty": "hard",
+  "tags": [
+    "HAVING",
+    "JOIN",
+    "AVG"
+  ],
+  "summary": "只统计至少教 2 门课的教师。",
+  "description": "目标：对至少讲授 2 门课程的教师，返回 tname 与 avg_hour（其课程 hour 的平均值）。\n\n先 JOIN，再 GROUP BY 教师，用 HAVING COUNT(*) >= 2 过滤。",
+  "hints": [
+    "HAVING COUNT(*) >= 2"
+  ],
+  "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
+  "starterSql": "SELECT t.tname, AVG(c.hour) AS avg_hour\nFROM teachers t\n",
+  "judge": {
+    "expected": {
+      "columns": [
+        "tname",
+        "avg_hour"
+      ],
+      "rows": [
+        {
+          "tname": "Dr. Wang",
+          "avg_hour": 80
+        },
+        {
+          "tname": "Prof. Lin",
+          "avg_hour": 72
+        }
+      ]
+    },
+    "ignoreOrder": true
+  },
+  "referenceSolution": "SELECT t.tname, AVG(c.hour) AS avg_hour\nFROM teachers t\nJOIN courses c ON c.tid = t.tid\nGROUP BY t.tname\nHAVING COUNT(*) >= 2"
+}
