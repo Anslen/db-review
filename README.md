@@ -1,6 +1,10 @@
 # db-review · 数据库 SQL 练习站
 
-本地运行的类 LeetCode SQL 练习网页（简体中文）。支持：
+本地运行的类 LeetCode SQL 练习网页（简体中文）。
+
+> **需要配合 Grok Bot 使用。** 提交后的批改讲解和提问后的解答都由 Grok Bot 在聊天里给出。使用前请先配置好 hook（见下文「使用前：配置 hook」），否则提交和提问不会发送给 Grok Bot。
+
+支持：
 
 - 按难度浏览题目、查看题面、在线写 SQL
 - **执行**（预览结果）与 **提交**（服务端判题，独立入口）
@@ -14,7 +18,8 @@
 ## 快速开始
 
 ```bash
-cd ~/code/db-review
+git clone https://github.com/Anslen/db-review.git
+cd db-review
 cp .env.example .env
 # 默认 DB_BACKEND=mock，无需 SQL Server
 npm install
@@ -36,7 +41,7 @@ npm run verify       # 本地验收脚本
 | 值 | 含义 |
 | --- | --- |
 | `mock`（默认） | 本地 SQLite，离线可练；会把常见 T-SQL 子集粗略转成 SQLite |
-| `mssql` | 连接真实 SQL Server（例如 Manjaro 笔记本上的实例） |
+| `mssql` | 连接真实 SQL Server（通过配置指定地址） |
 
 在 `.env` 或 `config.local.json` 中设置：
 
@@ -109,6 +114,27 @@ curl -X POST http://127.0.0.1:3780/api/problems/import   -H 'Content-Type: appli
 
 练习库 schema 见 `data/school_seed.sql`（students / teachers / courses / choices）。
 
+## 使用前：配置 hook
+
+本项目需要配合 Grok Bot 使用。请先在 Grok Bot 中准备好接收提交和提问的 hook 地址，再把地址和密钥填进 `.env`（或 `config.local.json`）：
+
+```bash
+HOOK_SUBMIT_URL=https://example.com/hooks/submit
+HOOK_ASK_URL=https://example.com/hooks/ask
+HOOK_SECRET=your-hook-secret
+# 可选额外头（JSON 字符串）
+HOOK_HEADERS={}
+```
+
+配置好后再启动服务。提交和提问会通过 hook 发送给 Grok Bot；hook 未配置或发送失败时，记录仍会保存在本地，但 Grok Bot 收不到。请求头会带 `X-Hook-Secret`（若配置了 secret）。**真实 URL/密钥不要提交进仓库。**
+
+可以用下面的本地接收脚本检查 hook 是否能正常发送：
+
+```bash
+node scripts/hook-receiver.js
+# 然后在 .env 里把 HOOK_*_URL 指到 http://127.0.0.1:3799/submit 与 /ask
+```
+
 ## 提交 vs 提问（两个入口）
 
 页面上是两个独立按钮；服务端是两个独立 API；hook 的 `kind` / `event` 也不同，方便 bot 分辨。
@@ -120,25 +146,6 @@ curl -X POST http://127.0.0.1:3780/api/problems/import   -H 'Content-Type: appli
 | hook | `HOOK_SUBMIT_URL`，`kind=submit`，`event=submission` | `HOOK_ASK_URL`，`kind=ask`，`event=question` |
 | 行为 | 服务端判题 → 落盘 → hook（失败也保留本地记录） | 落盘 → hook；**解答在聊天里由 bot 文字回复，不写回本应用** |
 | 载荷要点 | 题目、用户 SQL、执行结果/报错、判题结果与差异说明 | **至少**当前题目 + 问题；若该题有最近一次提交，可附带其 SQL（没有就不带） |
-
-### Hook 配置
-
-```bash
-HOOK_SUBMIT_URL=https://example.com/hooks/submit
-HOOK_ASK_URL=https://example.com/hooks/ask
-HOOK_SECRET=some-shared-secret
-# 可选额外头（JSON 字符串）
-HOOK_HEADERS={}
-```
-
-请求头会带 `X-Hook-Secret`（若配置了 secret）。**真实 URL/密钥不要提交进仓库。**
-
-本地验收可用：
-
-```bash
-node scripts/hook-receiver.js
-# 然后在 .env 里把 HOOK_*_URL 指到 http://127.0.0.1:3799/submit 与 /ask
-```
 
 ## 提交/提问后打开 Grok Bot（macOS）
 
@@ -159,11 +166,6 @@ GROK_BOT_OPEN_URL=grokbot://
   "grokBotOpenUrl": "grokbot://"
 }
 ```
-
-本机已验证：
-
-- `/Applications/Grok Bot.app` 存在，URL scheme 为 `grokbot` / `sand`
-- `open -a "Grok Bot"` 与 `open grokbot://` 均可打开应用
 
 页面在提交/提问成功后，若对应开关为真，会打开 `grokBotOpenUrl`（默认 `grokbot://`）。仅适配 macOS 上的 Grok Bot 桌面端。
 
