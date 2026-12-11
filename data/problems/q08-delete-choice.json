@@ -7,12 +7,10 @@
     "DELETE"
   ],
   "summary": "删除 Heidi(1008) 的 Networks(C04) 选课。",
-  "description": "目标：删除 choices 中 sid='1008' 且 cid='C04' 的那一行。\n\nDELETE 删行，通常必须写 WHERE。\nSQL Server：\n  DELETE FROM choices WHERE sid = '1008' AND cid = 'C04';",
-  "hints": [
-    "两个条件都要写"
-  ],
+  "description": "目标：删除 choices 中 sid='1008' 且 cid='C04' 的那一行。\n\nDELETE 删行，通常必须写 WHERE。\nSQL Server 写法：DELETE FROM 表名 WHERE 条件；多个条件可以用 AND 连接。",
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "DELETE FROM choices WHERE ",
+  "starterSql": "",
   "judge": {
     "expectedTableState": {
       "choices": [

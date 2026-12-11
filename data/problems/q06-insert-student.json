@@ -7,12 +7,10 @@
     "INSERT"
   ],
   "summary": "向 students 插入指定学生。",
-  "description": "目标：插入一名学生：\n  sid='1009', sname='Ivan', gender='M', grade=2024, major='CS'\n\nINSERT 用来新增行。SQL Server：\n  INSERT INTO students (sid, sname, gender, grade, major)\n  VALUES ('1009', 'Ivan', 'M', 2024, 'CS');\n\n判题会检查插入后 students 表的内容（执行在隔离事务中，不会永久弄脏练习库）。",
-  "hints": [
-    "写齐列名和 VALUES"
-  ],
+  "description": "目标：插入一名学生：\n  sid='1009', sname='Ivan', gender='M', grade=2024, major='CS'\n\nINSERT 用来新增行。SQL Server 写法：INSERT INTO 表名 (列名…) VALUES (对应的值…)，列和值按顺序一一对应。\n\n判题会检查插入后 students 表的内容（执行在隔离事务中，不会永久弄脏练习库）。",
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "INSERT INTO students (sid, sname, gender, grade, major) VALUES (",
+  "starterSql": "",
   "judge": {
     "expectedTableState": {
       "students": [

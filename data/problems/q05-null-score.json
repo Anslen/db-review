@@ -8,12 +8,10 @@
     "IS NULL"
   ],
   "summary": "找出 score 为 NULL 的选课记录。",
-  "description": "目标：查出 choices 里尚未出分的记录（score IS NULL），返回全部列。\n\nNULL 表示「未知/空」，不能用 = NULL 判断，要用 IS NULL / IS NOT NULL。\nSQL Server 同样如此：WHERE score IS NULL;",
-  "hints": [
-    "WHERE score IS NULL"
-  ],
+  "description": "目标：查出 choices 里尚未出分的记录（score 为空），返回全部列。\n\nNULL 表示「未知/空」，不能用 = NULL 判断，要用 IS NULL / IS NOT NULL。SQL Server 同样如此。",
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "SELECT * FROM choices WHERE score IS NULL;",
+  "starterSql": "",
   "judge": {
     "expected": {
       "columns": [

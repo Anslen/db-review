@@ -89,7 +89,7 @@ function renderDetail() {
       </div>
       <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <div class="desc">${esc(p.description || p.summary || '')}</div>
-      ${p.hints ? `<div class="hint"><strong>提示</strong>\n${esc(Array.isArray(p.hints) ? p.hints.join('\n') : p.hints)}</div>` : ''}
+      ${(Array.isArray(p.hints) ? p.hints.length : p.hints) ? `<div class="hint"><strong>提示</strong>\n${esc(Array.isArray(p.hints) ? p.hints.join('\n') : p.hints)}</div>` : ''}
       ${p.schemaNote ? `<div class="schema"><strong>相关表</strong>\n${esc(p.schemaNote)}</div>` : ''}
     </section>
     <section class="pane editor-wrap">

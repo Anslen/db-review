@@ -7,12 +7,10 @@
     "JOIN"
   ],
   "summary": "列出课程编号、课程名、教师姓名。",
-  "description": "目标：返回三列 cid, cname, tname。每门课对应其 teachers 中的授课教师。\n\ncourses.tid 外键指向 teachers.tid，用 JOIN 连接即可。",
-  "hints": [
-    "FROM courses c JOIN teachers t ON t.tid = c.tid"
-  ],
+  "description": "目标：返回三列 cid, cname, tname。每门课对应其 teachers 中的授课教师。\n\ncourses.tid 外键指向 teachers.tid，可以据此把两张表连接起来。",
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "SELECT c.cid, c.cname, t.tname\nFROM courses c\n",
+  "starterSql": "",
   "judge": {
     "expected": {
       "columns": [

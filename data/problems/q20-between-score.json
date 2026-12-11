@@ -8,11 +8,9 @@
   ],
   "summary": "含边界的区间筛选。",
   "description": "目标：查出 score 在 60 到 80 之间（含 60 和 80）的选课，返回 sid, cid, score。\n\nBETWEEN a AND b 等价于 >= a 且 <= b，两端都包含。\nNULL 不会落在 BETWEEN 里。",
-  "hints": [
-    "WHERE score BETWEEN 60 AND 80"
-  ],
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "SELECT sid, cid, score FROM choices WHERE score BETWEEN 60 AND 80;",
+  "starterSql": "",
   "judge": {
     "expected": {
       "columns": [

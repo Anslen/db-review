@@ -9,12 +9,10 @@
     "AVG"
   ],
   "summary": "只统计至少教 2 门课的教师。",
-  "description": "目标：对至少讲授 2 门课程的教师，返回 tname 与 avg_hour（其课程 hour 的平均值）。\n\n先 JOIN，再 GROUP BY 教师，用 HAVING COUNT(*) >= 2 过滤。",
-  "hints": [
-    "HAVING COUNT(*) >= 2"
-  ],
+  "description": "目标：对至少讲授 2 门课程的教师，返回 tname 与 avg_hour（其课程 hour 的平均值）。\n\n可以先把教师和课程连接起来，再按教师分组、按组过滤。",
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "SELECT t.tname, AVG(c.hour) AS avg_hour\nFROM teachers t\n",
+  "starterSql": "",
   "judge": {
     "expected": {
       "columns": [

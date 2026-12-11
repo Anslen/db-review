@@ -9,11 +9,9 @@
   ],
   "summary": "先分组算平均分，再用 HAVING 过滤。",
   "description": "目标：对已出分成绩（score IS NOT NULL），按学生 sid 求平均分，\n只保留平均分 >= 80 的学生。\n返回列：sid, avg_score。\n\nWHERE 过滤单行；HAVING 过滤「分组之后」的结果。\n「平均分」这种聚合条件应写在 HAVING 里。",
-  "hints": [
-    "WHERE score IS NOT NULL；HAVING AVG(score) >= 80"
-  ],
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "SELECT sid, AVG(score) AS avg_score\nFROM choices\n",
+  "starterSql": "",
   "judge": {
     "expected": {
       "columns": [

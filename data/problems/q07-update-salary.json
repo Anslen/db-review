@@ -7,12 +7,10 @@
     "UPDATE"
   ],
   "summary": "把 T03 的工资改成 10000。",
-  "description": "目标：把 tid = 'T03' 的教师工资（salary）更新为 10000。\n\nUPDATE 改已有行。一定要带 WHERE，否则会改整张表。\nSQL Server：\n  UPDATE teachers SET salary = 10000 WHERE tid = 'T03';",
-  "hints": [
-    "WHERE tid = 'T03'"
-  ],
+  "description": "目标：把 tid = 'T03' 的教师工资（salary）更新为 10000。\n\nUPDATE 改已有行。一定要带 WHERE，否则会改整张表。\nSQL Server 写法：UPDATE 表名 SET 列 = 新值 WHERE 条件。",
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "UPDATE teachers SET salary = 10000 WHERE tid = 'T03';",
+  "starterSql": "",
   "judge": {
     "expectedTableState": {
       "teachers": [

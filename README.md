@@ -126,7 +126,7 @@ HOOK_SECRET=your-hook-secret
 HOOK_HEADERS={}
 ```
 
-配置好后再启动服务。提交和提问会通过 hook 发送给 Grok Bot；hook 未配置或发送失败时，记录仍会保存在本地，但 Grok Bot 收不到。请求头会带 `X-Hook-Secret`（若配置了 secret）。**真实 URL/密钥不要提交进仓库。**
+配置好后再启动服务。提交和提问会通过 hook 发送给 Grok Bot；hook 未配置或发送失败时，记录仍会保存在本地，但 Grok Bot 收不到。若配置了 secret，请求会同时带 `Authorization: Bearer <secret>` 和 `X-Hook-Secret`，前者用于 Grok Bot 的 webhook。**真实 URL/密钥不要提交进仓库。**
 
 可以用下面的本地接收脚本检查 hook 是否能正常发送：
 

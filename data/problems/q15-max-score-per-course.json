@@ -10,11 +10,9 @@
   ],
   "summary": "课程名 + 该课最高分。",
   "description": "目标：对每门有出分成绩的课，返回 cname 与 max_score（该课最高分）。\n忽略 score 为 NULL 的记录。",
-  "hints": [
-    "JOIN choices 后 GROUP BY c.cname"
-  ],
+  "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
-  "starterSql": "SELECT c.cname, MAX(ch.score) AS max_score\nFROM courses c\n",
+  "starterSql": "",
   "judge": {
     "expected": {
       "columns": [

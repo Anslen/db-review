@@ -14,6 +14,8 @@ export async function postHook(kind, payload) {
     ...config.hooks.headers,
   };
   if (config.hooks.secret) {
+    // Grok Bot 的 webhook 接受 Authorization: Bearer；同时保留 X-Hook-Secret 兼容本地接收脚本
+    headers['Authorization'] = `Bearer ${config.hooks.secret}`;
     headers['X-Hook-Secret'] = config.hooks.secret;
   }
 
