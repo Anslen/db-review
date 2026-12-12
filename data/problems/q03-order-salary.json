@@ -3,11 +3,9 @@
   "order": 3,
   "title": "教师按工资降序",
   "difficulty": "easy",
-  "tags": [
-    "ORDER BY"
-  ],
+  "tags": [],
   "summary": "列出教师姓名与工资，按工资从高到低。",
-  "description": "目标：查出每位教师的 tname、salary，按 salary 从高到低排序。\n\nORDER BY 决定结果行的顺序；DESC 表示降序，ASC 是升序（可省略）。\nSQL Server 写法：ORDER BY 写在语句最后，后面跟排序的列和方向。\n\n注意：只返回这两列，不要用 SELECT *。",
+  "description": "查出每位教师的 tname、salary，按 salary 从高到低排序。只返回这两列。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

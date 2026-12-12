@@ -3,12 +3,9 @@
   "order": 5,
   "title": "还没出分的选课",
   "difficulty": "easy",
-  "tags": [
-    "NULL",
-    "IS NULL"
-  ],
-  "summary": "找出 score 为 NULL 的选课记录。",
-  "description": "目标：查出 choices 里尚未出分的记录（score 为空），返回全部列。\n\nNULL 表示「未知/空」，不能用 = NULL 判断，要用 IS NULL / IS NOT NULL。SQL Server 同样如此。",
+  "tags": [],
+  "summary": "找出还没出分的选课记录。",
+  "description": "查出 choices 里尚未出分的记录（score 为空），返回全部列。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

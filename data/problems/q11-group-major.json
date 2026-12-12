@@ -3,12 +3,9 @@
   "order": 11,
   "title": "各专业人数",
   "difficulty": "medium",
-  "tags": [
-    "GROUP BY",
-    "COUNT"
-  ],
+  "tags": [],
   "summary": "按专业统计学生人数。",
-  "description": "目标：按 major 分组，统计每个专业有多少学生。\n返回列：major, cnt（人数，列名必须叫 cnt）。\n\nGROUP BY 把相同取值的行收成一组；COUNT(*) 数每组行数。\n聚合函数（COUNT/AVG/SUM…）和分组经常一起用。",
+  "description": "按 major 分组，统计每个专业有多少学生。\n返回列：major、cnt（人数，列名必须叫 cnt）。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

@@ -3,12 +3,9 @@
   "order": 16,
   "title": "高于课程平均分的成绩",
   "difficulty": "hard",
-  "tags": [
-    "相关子查询",
-    "JOIN"
-  ],
-  "summary": "找出分数高于该课程平均分的记录。",
-  "description": "目标：列出 sname, cname, score，满足：\n- score 非空\n- score 大于「同一门课」所有非空成绩的平均分\n\n相关子查询是指子查询里用到外层查询当前行的值。\n用来表达「跟本组/本行相关的统计再比较」。",
+  "tags": [],
+  "summary": "找出分数高于该课程平均分的成绩。",
+  "description": "列出 sname、cname、score，满足：\n- score 不为空\n- score 大于同一门课所有非空成绩的平均分",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

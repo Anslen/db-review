@@ -114,12 +114,24 @@ export function judgeSubmission(problem, execResult) {
   }
 
   const checks = problem.judge || {};
-  if (checks.type === 'manual' || checks.type === 'sqlserver-only') {
+  if (checks.type === 'manual' || (checks.type === 'sqlserver-only' && execResult.backend !== 'mssql')) {
     return {
       passed: false,
       reason: '本题需人工或 SQL Server 环境验收，自动判题跳过通过',
       needsSqlServer: true,
     };
+  }
+
+  if (checks.type === 'sqlserver-only' && checks.requireTransaction) {
+    const sqlText = String(execResult.submittedSql || '');
+    const hasBegin = /\bBEGIN\s+(TRAN|TRANSACTION)\b/i.test(sqlText);
+    const hasCommit = /\bCOMMIT\b/i.test(sqlText);
+    if (!hasBegin || !hasCommit) {
+      return {
+        passed: false,
+        reason: '需要用 BEGIN TRANSACTION 开始事务，并用 COMMIT 提交',
+      };
+    }
   }
 
   if (checks.expected) {

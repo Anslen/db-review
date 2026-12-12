@@ -45,14 +45,47 @@ export async function getMssqlPool() {
   }
 }
 
-export async function executeMssql(rawSql) {
+function safeTableName(name) {
+  return /^[A-Za-z_][A-Za-z0-9_]*$/.test(String(name || ''));
+}
+
+async function snapshotTables(transaction, tableNames) {
+  const out = {};
+  for (const name of tableNames) {
+    if (!safeTableName(name)) continue;
+    const result = await new sql.Request(transaction).query(`SELECT * FROM dbo.[${name}]`);
+    out[name] = Array.isArray(result.recordset) ? result.recordset : [];
+  }
+  return out;
+}
+
+async function rollbackQuietly(transaction) {
+  try {
+    await transaction.rollback();
+  } catch {
+    // 用户 SQL 若自己 ROLLBACK，外层事务可能已经结束
+  }
+}
+
+/**
+ * 在事务中执行用户 SQL，返回结果集和指定表的快照，然后回滚。
+ * 这样执行和提交都不会改掉练习库里的原始数据，插入/修改/删除题也能按改完后的表来判。
+ */
+export async function executeMssql(rawSql, { tablesToSnapshot = [] } = {}) {
   assertSafeSql(rawSql, config.practiceDatabase);
+  let transaction = null;
   try {
     const p = await getMssqlPool();
-    const request = p.request();
-    const result = await request.query(rawSql);
-    const recordset = Array.isArray(result.recordset) ? result.recordset : [];
+    transaction = new sql.Transaction(p);
+    await transaction.begin();
+    const result = await new sql.Request(transaction).query(rawSql);
+    const recordsets = Array.isArray(result.recordsets) ? result.recordsets : [];
+    const recordset = recordsets.length
+      ? recordsets[recordsets.length - 1]
+      : (Array.isArray(result.recordset) ? result.recordset : []);
     const columns = recordset.length ? Object.keys(recordset[0]) : [];
+    const tableState = await snapshotTables(transaction, tablesToSnapshot);
+    await rollbackQuietly(transaction);
     return {
       ok: true,
       backend: 'mssql',
@@ -61,8 +94,10 @@ export async function executeMssql(rawSql) {
       rowCount: recordset.length,
       rowsAffected: result.rowsAffected,
       messages: [],
+      tableState,
     };
   } catch (err) {
+    if (transaction) await rollbackQuietly(transaction);
     return {
       ok: false,
       backend: 'mssql',
@@ -70,6 +105,7 @@ export async function executeMssql(rawSql) {
       columns: [],
       rows: [],
       rowCount: 0,
+      tableState: {},
       unreachable: /ECONNREFUSED|ETIMEDOUT|Failed to connect|Login failed|getaddrinfo/i.test(
         err.message || ''
       ),

@@ -3,12 +3,9 @@
   "order": 1,
   "title": "查出全部学生",
   "difficulty": "easy",
-  "tags": [
-    "SELECT",
-    "基础"
-  ],
-  "summary": "用 SELECT 取出 students 全表。",
-  "description": "目标：把 students 表里所有行、所有列查出来。\n\nSELECT 是「查询」语句：从一张表（或视图）读数据，不会改库。\n何时用：只要想看数据、做筛选前先摸清表内容，就先 SELECT。\n\nSQL Server 写法：SELECT 后面写要看的列，FROM 后面写表名。想看所有列时，可以用星号 * 代替列名。",
+  "tags": [],
+  "summary": "查出 students 表的全部学生。",
+  "description": "把 students 表里所有行、所有列查出来。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

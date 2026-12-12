@@ -3,11 +3,9 @@
   "order": 4,
   "title": "有哪些专业",
   "difficulty": "easy",
-  "tags": [
-    "DISTINCT"
-  ],
-  "summary": "对学生专业去重。",
-  "description": "目标：列出 students 里出现过的专业 major，每个专业只出现一次。\n\nDISTINCT 写在 SELECT 后面，用来去掉重复行。适合「有哪些取值」这类问题。",
+  "tags": [],
+  "summary": "列出出现过的专业，每个专业只出现一次。",
+  "description": "列出 students 里出现过的专业 major，每个专业只出现一次。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

@@ -3,11 +3,9 @@
   "order": 10,
   "title": "课程及其授课教师",
   "difficulty": "medium",
-  "tags": [
-    "JOIN"
-  ],
+  "tags": [],
   "summary": "列出课程编号、课程名、教师姓名。",
-  "description": "目标：返回三列 cid, cname, tname。每门课对应其 teachers 中的授课教师。\n\ncourses.tid 外键指向 teachers.tid，可以据此把两张表连接起来。",
+  "description": "返回三列 cid、cname、tname。每门课对应其授课教师。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

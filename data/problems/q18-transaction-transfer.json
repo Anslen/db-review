@@ -3,18 +3,47 @@
   "order": 18,
   "title": "事务：两次更新要么都成功",
   "difficulty": "hard",
-  "tags": [
-    "事务",
-    "SQL Server"
-  ],
+  "tags": [],
   "requiresSqlServer": true,
-  "summary": "用 BEGIN TRAN / COMMIT 包住两次 UPDATE（需真实 SQL Server）。",
-  "description": "本题需要真实 SQL Server（mock 不能完整模拟事务语义与报错回滚教学场景）。\n\n目标：把下面两步放进一个显式事务——成功则一起提交，中途失败则回滚：\n1) 将 tid='T02' 的 salary 增加 500\n2) 将 tid='T03' 的 salary 增加 500\n\nSQL Server 里，BEGIN TRANSACTION 开始一个事务，COMMIT 提交，ROLLBACK 撤销本事务的改动。\n\n何时用事务：多步修改必须「要么全做完，要么当没发生」。",
+  "summary": "两次更新要么都成功，要么都不生效。需真实 SQL Server。",
+  "description": "本题需要真实 SQL Server。\n\n把下面两步放进同一个事务：成功则一起提交，中途失败则一起撤销。\n1) 将 tid='T02' 的 salary 增加 500\n2) 将 tid='T03' 的 salary 增加 500",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",
   "referenceSolution": "BEGIN TRANSACTION;\nUPDATE teachers SET salary = salary + 500 WHERE tid = 'T02';\nUPDATE teachers SET salary = salary + 500 WHERE tid = 'T03';\nCOMMIT;",
   "judge": {
-    "type": "sqlserver-only"
+    "type": "sqlserver-only",
+    "requireTransaction": true,
+    "snapshotTables": [
+      "teachers"
+    ],
+    "expectedTableState": {
+      "teachers": [
+        {
+          "tid": "T01",
+          "tname": "Prof. Lin",
+          "salary": 18000,
+          "title": "Professor"
+        },
+        {
+          "tid": "T02",
+          "tname": "Dr. Wang",
+          "salary": 12500,
+          "title": "Associate"
+        },
+        {
+          "tid": "T03",
+          "tname": "Ms. Chen",
+          "salary": 9500,
+          "title": "Lecturer"
+        },
+        {
+          "tid": "T04",
+          "tname": "Mr. Zhao",
+          "salary": 15000,
+          "title": "Professor"
+        }
+      ]
+    }
   }
 }

@@ -3,11 +3,9 @@
   "order": 9,
   "title": "学生成绩明细（已出分）",
   "difficulty": "medium",
-  "tags": [
-    "JOIN"
-  ],
-  "summary": "连接学生、课程、选课，列出已出分成绩。",
-  "description": "目标：列出已出分的选课明细三列：学生姓名 sname、课程名 cname、分数 score。\n不要包含 score 为 NULL 的行。\n\nJOIN（内连接）把多张表按键拼在一起；只有键匹配的行才会留下。写法是在 FROM 后面用 JOIN 另一张表 ON 连接条件。\n\n何时用：信息散落在多张表，需要「拼起来看」。",
+  "tags": [],
+  "summary": "列出已出分的学生成绩明细。",
+  "description": "列出已出分的选课明细三列：学生姓名 sname、课程名 cname、分数 score。\n不要包含 score 为 NULL 的行。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",

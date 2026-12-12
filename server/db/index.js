@@ -19,7 +19,7 @@ export async function initDb() {
 
 export async function executeSql(sql, options = {}) {
   if (config.dbBackend === 'mssql') {
-    return executeMssql(sql);
+    return executeMssql(sql, options);
   }
   return executeMockIsolated(sql, options.tablesToSnapshot || []);
 }

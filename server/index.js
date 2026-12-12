@@ -154,7 +154,7 @@ app.post('/api/submit', async (req, res) => {
     };
   }
 
-  const judgment = judgeSubmission(problem, execResult);
+  const judgment = judgeSubmission(problem, { ...execResult, submittedSql: String(sql) });
   const submission = {
     id: randomUUID(),
     kind: 'submit',

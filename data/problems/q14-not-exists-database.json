@@ -3,12 +3,9 @@
   "order": 14,
   "title": "没选过 Database 的学生",
   "difficulty": "hard",
-  "tags": [
-    "EXISTS",
-    "NOT EXISTS"
-  ],
-  "summary": "用 NOT EXISTS 找从未选修 Database 的学生。",
-  "description": "目标：找出从未选修课程名为 'Database' 的学生，返回 sid, sname。\n\nEXISTS / NOT EXISTS 判断「是否存在满足条件的行」，常用于相关子查询。\n比 NOT IN 更稳妥（NOT IN 遇上 NULL 容易踩坑）。",
+  "tags": [],
+  "summary": "找出没选过 Database 的学生。",
+  "description": "找出从未选修课程名为 'Database' 的学生，返回 sid、sname。",
   "hints": [],
   "schemaNote": "students(sid, sname, gender, grade, major)\nteachers(tid, tname, salary, title)\ncourses(cid, cname, hour, tid)\nchoices(sid, cid, score)  -- score 可为 NULL（未出分）",
   "starterSql": "",
